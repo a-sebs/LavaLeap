@@ -3,28 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lava Leap · Escape del Volcán</title>
-    <meta name="description" content="Salta de roca en roca y escapa del volcán antes de que la lava te alcance. Juego de plataformas HTML5 hecho con Phaser y TypeScript." />
+    <title>Lava Leap · Escape de Nyx-7</title>
+    <meta name="description" content="Trepa por una sima alienígena y llega a tu nave antes de que la lava te alcance. Juego de plataformas HTML5 hecho con Phaser y TypeScript." />
     <link rel="icon" type="image/svg+xml" href="landing/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --obsidian: #120707;
-        --basalt: #24120f;
-        --rock: #3a2420;
-        --lava: #ff5a1f;
+        --obsidian: #0a0818;
+        --basalt: #171233;
+        --rock: #2c2346;
+        --lava: #ff3d6e;
         --lava-hot: #ffc93c;
-        --lava-dark: #c0280f;
-        --text: #f7ece6;
-        --muted: #c9aea3;
-        --teal: #2bb5a5;
+        --lava-dark: #a3104f;
+        --text: #f1eefc;
+        --muted: #b9b0d6;
+        --teal: #4ff3d0;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
-        background: radial-gradient(ellipse at 50% 120%, #4a1408 0%, var(--obsidian) 55%) fixed, var(--obsidian);
+        background: radial-gradient(ellipse at 50% 120%, #3d0f45 0%, var(--obsidian) 55%) fixed, var(--obsidian);
         color: var(--text);
         font-family: 'Rubik', system-ui, sans-serif;
         line-height: 1.6;
@@ -33,7 +33,7 @@
       a { color: var(--lava-hot); }
       .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
       h1, h2, h3 { font-family: 'Bungee', 'Rubik', sans-serif; font-weight: 400; line-height: 1.1; }
-      h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--lava); margin-bottom: 0.4em; text-shadow: 0 0 18px rgba(255, 90, 31, 0.45); }
+      h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--lava); margin-bottom: 0.4em; text-shadow: 0 0 18px rgba(255, 61, 110, 0.45); }
       section { padding: 72px 0; position: relative; z-index: 1; }
       .eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; font-weight: 800; color: var(--lava-hot); }
 
@@ -41,7 +41,7 @@
       .embers { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
       .embers span {
         position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%;
-        background: var(--lava-hot); box-shadow: 0 0 10px 3px rgba(255, 140, 40, 0.8);
+        background: var(--lava-hot); box-shadow: 0 0 10px 3px rgba(255, 100, 140, 0.8);
         animation: rise linear infinite; opacity: 0;
       }
       @keyframes rise {
@@ -57,10 +57,10 @@
         font-size: clamp(3.2rem, 11vw, 6.5rem);
         background: linear-gradient(180deg, var(--lava-hot) 10%, var(--lava) 55%, var(--lava-dark) 100%);
         -webkit-background-clip: text; background-clip: text; color: transparent;
-        filter: drop-shadow(0 0 24px rgba(255, 90, 31, 0.55));
+        filter: drop-shadow(0 0 24px rgba(255, 61, 110, 0.55));
         animation: pulse 3s ease-in-out infinite;
       }
-      @keyframes pulse { 50% { filter: drop-shadow(0 0 40px rgba(255, 150, 40, 0.8)); } }
+      @keyframes pulse { 50% { filter: drop-shadow(0 0 40px rgba(255, 120, 150, 0.8)); } }
       .subtitle { font-family: 'Bungee', sans-serif; font-size: clamp(1rem, 2.6vw, 1.4rem); color: var(--muted); margin: 6px 0 24px; }
       .logline {
         font-size: clamp(1.05rem, 2.2vw, 1.25rem); border-left: 4px solid var(--lava);
@@ -69,14 +69,14 @@
       .cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
       .play {
         display: inline-block; font-family: 'Bungee', sans-serif; font-size: clamp(2rem, 6vw, 3rem);
-        color: #2a0a00; text-decoration: none; padding: 18px 56px; border-radius: 18px;
+        color: #2a0016; text-decoration: none; padding: 18px 56px; border-radius: 18px;
         background: linear-gradient(180deg, var(--lava-hot), var(--lava) 60%, var(--lava-dark));
-        box-shadow: 0 8px 0 #7a1a05, 0 0 40px rgba(255, 90, 31, 0.7);
+        box-shadow: 0 8px 0 #6e0a35, 0 0 40px rgba(255, 61, 110, 0.7);
         transition: transform 0.12s, box-shadow 0.12s; animation: throb 1.6s ease-in-out infinite;
       }
       .play:hover { transform: translateY(-3px) scale(1.04); }
-      .play:active { transform: translateY(6px); box-shadow: 0 2px 0 #7a1a05, 0 0 30px rgba(255, 90, 31, 0.7); }
-      @keyframes throb { 50% { box-shadow: 0 8px 0 #7a1a05, 0 0 70px rgba(255, 170, 40, 0.95); } }
+      .play:active { transform: translateY(6px); box-shadow: 0 2px 0 #6e0a35, 0 0 30px rgba(255, 61, 110, 0.7); }
+      @keyframes throb { 50% { box-shadow: 0 8px 0 #6e0a35, 0 0 70px rgba(255, 140, 160, 0.95); } }
       .ghost {
         color: var(--text); text-decoration: none; font-weight: 600; padding: 12px 22px;
         border: 2px solid rgba(255, 201, 60, 0.5); border-radius: 12px; transition: background 0.2s;
@@ -85,7 +85,7 @@
       .phone {
         justify-self: center; width: min(300px, 80vw); aspect-ratio: 480 / 800; border-radius: 28px;
         border: 6px solid var(--rock); overflow: hidden; background: var(--basalt);
-        box-shadow: 0 0 0 2px #000, 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 90, 31, 0.35);
+        box-shadow: 0 0 0 2px #000, 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 61, 110, 0.35);
         transform: rotate(3deg);
       }
       .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -96,18 +96,13 @@
       /* ---------- Tarjetas ---------- */
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 28px; }
       .card {
-        background: linear-gradient(180deg, rgba(58, 36, 32, 0.85), rgba(36, 18, 15, 0.9));
-        border: 1px solid rgba(255, 90, 31, 0.25); border-radius: 18px; padding: 22px;
+        background: linear-gradient(180deg, rgba(44, 35, 70, 0.85), rgba(23, 18, 51, 0.9));
+        border: 1px solid rgba(255, 61, 110, 0.25); border-radius: 18px; padding: 22px;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       }
       .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--lava-hot); }
       .card p { color: var(--muted); }
-      .rock { height: 18px; width: 90px; border-radius: 6px 6px 14px 10px; margin-bottom: 14px; position: relative; }
-      .rock.basalt { background: #6d5d55; }
-      .rock.obsidian { background: #3d4a6b; }
-      .rock.pumice { background: #7a5a8c; }
-      .rock.cracked { background: #8a4b3a; }
-      .rock.cracked::after { content: ''; position: absolute; left: 30px; top: 0; width: 4px; height: 18px; background: var(--lava-hot); transform: skewX(-25deg); box-shadow: 26px 0 0 var(--lava-hot); }
+      .icon { display: block; width: 90px; height: 36px; margin-bottom: 14px; }
       .tag { display: inline-block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; padding: 2px 10px; border-radius: 99px; background: rgba(43, 181, 165, 0.18); color: #7fe7d9; margin-bottom: 10px; }
 
       /* ---------- Alma ---------- */
@@ -118,13 +113,13 @@
 
       /* ---------- Legal ---------- */
       .legal { display: grid; grid-template-columns: 300px 1fr; gap: 28px; margin-top: 24px; align-items: start; }
-      .rating { background: #fff; color: #000; border-radius: 10px; padding: 10px; display: flex; gap: 12px; align-items: stretch; box-shadow: 0 0 0 4px #000, 0 0 30px rgba(255, 90, 31, 0.4); }
+      .rating { background: #fff; color: #000; border-radius: 10px; padding: 10px; display: flex; gap: 12px; align-items: stretch; box-shadow: 0 0 0 4px #000, 0 0 30px rgba(255, 61, 110, 0.4); }
       .rating .badge { background: #000; color: #fff; font-family: 'Bungee', sans-serif; font-size: 3.6rem; line-height: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 6px; min-width: 96px; }
       .rating .badge small { font-family: 'Rubik', sans-serif; font-size: 0.6rem; letter-spacing: 0.1em; margin-top: 4px; }
       .rating .desc { font-size: 0.85rem; line-height: 1.35; display: flex; flex-direction: column; justify-content: center; }
       .rating .desc strong { font-size: 1rem; }
       .honor { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
-      .honor li { background: rgba(58, 36, 32, 0.6); border-left: 3px solid var(--lava); border-radius: 8px; padding: 10px 14px; color: var(--muted); }
+      .honor li { background: rgba(44, 35, 70, 0.6); border-left: 3px solid var(--lava); border-radius: 8px; padding: 10px 14px; color: var(--muted); }
       .honor li strong { color: var(--text); }
 
       footer { text-align: center; padding: 48px 16px 64px; color: var(--muted); font-size: 0.9rem; position: relative; z-index: 1; }
@@ -151,24 +146,22 @@
         <div>
           <p class="eyebrow">Plataformas · HTML5 · Navegador y móvil</p>
           <h1 class="title">LAVA LEAP</h1>
-          <p class="subtitle">Escape del Volcán</p>
+          <p class="subtitle">Escape de Nyx-7</p>
           <p class="logline">
-            Una vulcanóloga novata queda atrapada en el cráter del Monte Ardiente justo cuando despierta.
-            Sin cuerdas ni plan B, debe saltar de roca en roca —unas flotan, otras se desmoronan— y llegar a la
-            cima antes de que la lava la alcance.
+            Kira sobrevivió a un volcán en la Tierra. Ahora investiga otro en el planeta Nyx-7, y acaba de despertar con ella en el fondo.
+            Para llegar a su nave tiene que trepar 300 metros entre salientes que se rompen, naves a la deriva y aliens que escalan las paredes.
           </p>
           <div class="cta">
             <a class="play" href="jugar/">▶ JUGAR</a>
-            <!-- CAMBIA este enlace por la página de tu juego en itch.io -->
-            <a class="ghost" href="https://TU-USUARIO.itch.io/lava-leap" target="_blank" rel="noopener">Ver en itch.io</a>
+            <a class="ghost" href="https://a-sebs.itch.io/lava-leap-escape-del-volcn" target="_blank" rel="noopener">Ver en itch.io</a>
           </div>
         </div>
-        <div class="phone"><img src="landing/gameplay.png" alt="Captura del juego: la exploradora salta entre rocas mientras la lava sube" /></div>
+        <div class="phone"><img src="landing/gameplay.png" alt="Captura del juego: Kira trepa entre rocas, naves y aliens mientras la lava sube" /></div>
       </div>
       <div class="lava-wave" aria-hidden="true">
         <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
-          <path fill="#ff5a1f" d="M0 40 Q90 10 180 40 T360 40 T540 40 T720 40 T900 40 T1080 40 T1260 40 T1440 40 V110 H0Z" />
-          <path fill="#c0280f" opacity=".7" d="M0 70 Q90 50 180 70 T360 70 T540 70 T720 70 T900 70 T1080 70 T1260 70 T1440 70 V110 H0Z" />
+          <path fill="#ff3d6e" d="M0 40 Q90 10 180 40 T360 40 T540 40 T720 40 T900 40 T1080 40 T1260 40 T1440 40 V110 H0Z" />
+          <path fill="#a3104f" opacity=".7" d="M0 70 Q90 50 180 70 T360 70 T540 70 T720 70 T900 70 T1080 70 T1260 70 T1440 70 V110 H0Z" />
           <path fill="none" stroke="#ffc93c" stroke-width="4" d="M0 40 Q90 10 180 40 T360 40 T540 40 T720 40 T900 40 T1080 40 T1260 40 T1440 40" />
         </svg>
       </div>
@@ -179,19 +172,31 @@
       <section id="caracteristicas">
         <div class="wrap">
           <p class="eyebrow">Características</p>
-          <h2>Cuatro rocas, una sola salida</h2>
-          <p>Cada roca se comporta como su versión real. Aprende a leerlas o termina como sopa de exploradora.</p>
+          <h2>Cuatro apoyos, una sola salida</h2>
+          <p>Cada apoyo se comporta a su manera. Aprende a leerlos o te quedas a vivir en el fondo de la sima.</p>
           <div class="grid">
-            <div class="card"><div class="rock basalt"></div><h3>Basalto</h3><p>La roca volcánica más común: densa y firme. Tu refugio seguro.</p></div>
-            <div class="card"><div class="rock obsidian"></div><h3>Obsidiana</h3><p>Vidrio volcánico liso que se desliza de izquierda a derecha. Calcula bien el salto.</p></div>
-            <div class="card"><div class="rock pumice"></div><h3>Piedra pómez</h3><p>Tan porosa que flota: sube y baja meciéndose. Úsala como ascensor.</p></div>
-            <div class="card"><div class="rock cracked"></div><h3>Roca agrietada</h3><p>El calor la fractura: se rompe en cuanto la pisas. ¡No te detengas!</p></div>
+            <div class="card">
+              <svg class="icon" viewBox="0 0 90 36" aria-hidden="true"><path fill="#8d7a9e" d="M2 12 L40 8 L88 13 L80 24 L50 28 L12 25Z"/><path fill="#4ff3d0" d="M68 24 L76 23 L73 33Z"/></svg>
+              <h3>Saliente de roca</h3><p>Piedra firme de la pared. Tu único momento para respirar.</p>
+            </div>
+            <div class="card">
+              <svg class="icon" viewBox="0 0 90 36" aria-hidden="true"><path fill="#b0654a" d="M2 12 L40 8 L88 13 L80 24 L50 28 L12 25Z"/><path fill="none" stroke="#ffc24a" stroke-width="3" d="M28 9 L36 18 L30 26 M62 10 L55 19 L64 25"/></svg>
+              <h3>Roca frágil</h3><p>Agrietada por el calor: se rompe en cuanto la pisas. ¡No te detengas!</p>
+            </div>
+            <div class="card">
+              <svg class="icon" viewBox="0 0 90 36" aria-hidden="true"><ellipse fill="#5ef2ff" cx="45" cy="25" rx="16" ry="7"/><ellipse fill="#c3cde2" cx="45" cy="15" rx="43" ry="9"/><rect fill="#c3cde2" x="8" y="6" width="74" height="9" rx="4"/><g fill="#ffc24a"><circle cx="20" cy="16" r="3"/><circle cx="45" cy="16" r="3"/><circle cx="70" cy="16" r="3"/></g></svg>
+              <h3>Nave a la deriva</h3><p>Restos de otra expedición, con el motor aún encendido. Se desliza de lado a lado.</p>
+            </div>
+            <div class="card">
+              <svg class="icon" viewBox="0 0 90 36" aria-hidden="true"><path fill="none" stroke="#3d8f3a" stroke-width="5" d="M24 14 L10 20 L2 32 M46 16 L34 28 L20 34 M62 16 L58 30 L44 35"/><rect fill="#7ee05a" x="6" y="4" width="70" height="14" rx="7"/><circle fill="#7ee05a" cx="76" cy="17" r="12"/><g fill="#fff"><circle cx="73" cy="14" r="5"/><circle cx="83" cy="16" r="4"/></g><g fill="#14002b"><circle cx="75" cy="14" r="2"/><circle cx="84" cy="16" r="2"/></g></svg>
+              <h3>Trepador</h3><p>Nativo de Nyx-7. Sube y baja pegado a la pared; su caparazón es tu escalón.</p>
+            </div>
           </div>
           <div class="grid">
             <div class="card"><span class="tag">PRESIÓN</span><h3>La lava no espera</h3><p>Sube sola y cada vez más rápido. La cámara nunca vuelve atrás.</p></div>
-            <div class="card"><span class="tag">INFINITO</span><h3>Ascenso procedural</h3><p>Cada partida genera un cráter distinto, con más rocas traicioneras cuanto más subes.</p></div>
+            <div class="card"><span class="tag">META</span><h3>300 metros hasta La Colibrí</h3><p>Cada partida genera una sima distinta, y NOVA te va contando la historia por radio mientras subes.</p></div>
             <div class="card"><span class="tag">CONTROLES</span><h3>Teclado o táctil</h3><p>Flechas o WASD en PC; botones en pantalla en el móvil. Sin instalar nada.</p></div>
-            <div class="card"><span class="tag">RÉCORD</span><h3>Supera tu marca</h3><p>Cronómetro, altura en metros y récord personal guardado en tu navegador.</p></div>
+            <div class="card"><span class="tag">RÉCORD</span><h3>Supera tu marca</h3><p>Cronómetro, altura en metros y tu mejor tiempo guardado en tu navegador.</p></div>
           </div>
         </div>
       </section>
@@ -200,29 +205,30 @@
       <section id="alma">
         <div class="wrap">
           <p class="eyebrow">Misión 1 · El alma del juego</p>
-          <h2>¿Por qué saltar sobre lava?</h2>
+          <h2>¿Por qué trepar en otro planeta?</h2>
           <div class="soul">
             <div class="card">
               <h3>Lore</h3>
               <p>
-                El Monte Ardiente, inspirado en los volcanes andinos, despierta tras siglos de silencio. Kira, vulcanóloga en su primera
-                expedición, bajó a medir la temperatura del cráter… y el cráter le respondió. Lo único entre ella y la cima son las rocas
-                que el propio volcán escupe: unas sólidas, otras huecas y otras a punto de partirse.
+                Tras sobrevivir al Monte Ardiente, Kira aceptó el encargo más lejano posible: estudiar los volcanes de Nyx-7. En el fondo
+                de la Gran Sima, mientras tomaba muestras, el planeta despertó y la lava fundió su cable. NOVA, la inteligencia de su nave
+                La Colibrí, la guía por radio mientras trepa entre naves que alguien abandonó hace siglos y criaturas que huyen de lo mismo
+                que ella. Y en su bolsa de muestras viaja algo que no debería moverse.
               </p>
             </div>
             <div class="card">
               <h3>Resonancia ludonarrativa</h3>
               <p>
-                Jugar <em>es</em> aprender geología: cada mecánica viene de una propiedad física real. La pómez flota porque es porosa, la
-                obsidiana es vidrio liso, el basalto es denso y el estrés térmico agrieta la roca. Para sobrevivir tienes que reconocer cada
-                tipo y anticipar cómo se comporta. La lava que sube convierte ese conocimiento en decisiones rápidas: leer el entorno,
-                calcular el riesgo y actuar bajo presión, igual que en un volcán de verdad.
+                Jugar <em>es</em> explorar un mundo desconocido: cada apoyo se comporta según lo que es. La roca firme aguanta, la agrietada
+                cede bajo tu peso, las naves siguen a la deriva porque sus motores nunca se apagaron y los trepadores suben y bajan porque
+                así viven, pegados a la pared. Para sobrevivir hay que observar antes de saltar. La lava que sube convierte esa observación
+                en decisiones de segundos: leer el entorno, calcular el riesgo y actuar bajo presión, como una exploradora de verdad.
               </p>
             </div>
           </div>
           <div class="shots">
-            <img src="landing/menu.png" alt="Menú principal de Lava Leap con la leyenda de rocas" />
-            <img src="landing/gameplay.png" alt="Partida en curso con rocas de los cuatro tipos" />
+            <img src="landing/menu.png" alt="Menú principal de Lava Leap con la leyenda de apoyos" />
+            <img src="landing/gameplay.png" alt="Partida en curso con rocas, naves y trepadores" />
           </div>
         </div>
       </section>
@@ -238,12 +244,12 @@
                 <div class="badge">E<small>TODOS</small></div>
                 <div class="desc">
                   <strong>Apto para cualquier humano con pulso y reflejos.</strong>
-                  Peligro volcánico caricaturesco. Ninguna exploradora sufre en pantalla: solo se evapora con dignidad y vuelve a intentarlo.
+                  Peligro volcánico alienígena y caricaturesco. Ni exploradoras ni trepadores sufren en pantalla: solo se vuelve a intentar.
                 </div>
               </div>
               <div class="card" style="margin-top: 20px">
                 <h3>Privacidad</h3>
-                <p>El juego no usa cuentas, anuncios ni rastreadores. Lo único que guarda es tu récord, en el almacenamiento local de tu propio navegador. Nada sale de tu equipo.</p>
+                <p>El juego no usa cuentas, anuncios ni rastreadores. Lo único que guarda son tus récords, en el almacenamiento local de tu propio navegador. Nada sale de tu equipo.</p>
               </div>
             </div>
             <div class="card">

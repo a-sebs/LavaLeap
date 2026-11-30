@@ -4,6 +4,7 @@ import { GAME_HEIGHT, GAME_WIDTH, GRAVITY } from './config';
 import { Boot } from './scenes/Boot';
 import { Preloader } from './scenes/Preloader';
 import { MainMenu } from './scenes/MainMenu';
+import { Story } from './scenes/Story';
 import { Game } from './scenes/Game';
 import { GameOver } from './scenes/GameOver';
 
@@ -12,10 +13,10 @@ const config: Phaser.Types.Core.GameConfig = {
   parent: 'game-container',
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
-  backgroundColor: '#1a0b0b',
+  backgroundColor: '#0c0a1f',
   scale: {
+    // El centrado lo hace el CSS (flexbox). Con autoCenter además, el juego quedaba corrido a la derecha.
     mode: Phaser.Scale.FIT,
-    autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   physics: {
     default: 'arcade',
@@ -27,7 +28,7 @@ const config: Phaser.Types.Core.GameConfig = {
   input: {
     activePointers: 3, // varios dedos para los controles táctiles
   },
-  scene: [Boot, Preloader, MainMenu, Game, GameOver],
+  scene: [Boot, Preloader, MainMenu, Story, Game, GameOver],
 };
 
 export default new Phaser.Game(config);

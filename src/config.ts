@@ -21,17 +21,32 @@ export const LAVA_MIN_VISIBLE = 40; // la lava siempre asoma al menos esto al fo
 export const LAVA_CATCHUP = 2; // qué tan rápido alcanza ese mínimo si se queda atrás
 export const LAVA_START_DELAY = 3000; // ms: si no te mueves, la lava empieza igual
 
+// Meta de la historia: La Colibrí espera a esta altura (en metros)
+export const SUMMIT_HEIGHT = 300;
+
+// Paredes de la sima y separación horizontal máxima entre plataformas seguidas
+export const WALL_WIDTH = 22;
+export const MAX_STEP_X = 240;
+
 export const COLORS = {
-  background: 0x1a0b0b,
-  basalt: 0x6d5d55,
-  obsidian: 0x3d4a6b,
-  pumice: 0x7a5a8c,
-  crumbling: 0x8a4b3a,
-  lava: 0xff5a1f,
-  lavaHot: 0xffc93c,
-  lavaDark: 0xc0280f,
+  background: 0x0c0a1f,
+  strata: 0x191338,
+  wall: 0x2c2346,
+  wallLight: 0x4b3d6e,
+  crystal: 0x4ff3d0,
+  rock: 0x8d7a9e,
+  rockDark: 0x5a4a6e,
+  crumbling: 0xb0654a,
+  hull: 0xc3cde2,
+  hullDark: 0x66719a,
+  neon: 0x5ef2ff,
+  alien: 0x7ee05a,
+  alienDark: 0x3d8f3a,
+  lava: 0xff3d6e,
+  lavaHot: 0xffc24a,
+  lavaDark: 0xa3104f,
   skin: 0xf2c29b,
-  hair: 0x3b2314,
-  shirt: 0x2bb5a5,
-  pants: 0x34495e,
+  suit: 0xf1f3f8,
+  suitShade: 0xaab2c6,
+  accent: 0xff9f1c,
 };

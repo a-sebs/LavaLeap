@@ -1,15 +1,18 @@
-# Lava Leap · Escape del Volcán
+# Lava Leap · Escape de Nyx-7
 
 Juego de plataformas vertical hecho con **Phaser 3 + TypeScript + Vite**.
-Una vulcanóloga salta de roca en roca para escapar del volcán: la lava sube sin parar y, si la tocas, pierdes.
+Kira, vulcanóloga, queda atrapada en la Gran Sima del planeta Nyx-7. Tiene que trepar 300 m hasta su nave, **La Colibrí**, antes de que la alcance la lava.
 
-## Rocas
-| Roca | Comportamiento |
+## Apoyos
+| Apoyo | Comportamiento |
 |---|---|
-| Basalto (gris) | Firme |
-| Obsidiana (azul) | Se mueve de izquierda a derecha |
-| Piedra pómez (morada) | Flota de arriba a abajo |
-| Roca agrietada (rojiza) | Se rompe al poco de pisarla |
+| Saliente de roca (lila) | Firme |
+| Roca frágil (rojiza) | Se rompe al poco de pisarla |
+| Nave a la deriva | Se mueve de izquierda a derecha |
+| Trepador (alien verde) | Sube y baja pegado a la pared |
+
+## Historia
+Bitácora antes de la partida, mensajes de radio de NOVA según la altura y un final al llegar a la nave. Todos los textos están en `src/story.ts`; la altura de la meta es `SUMMIT_HEIGHT` en `src/config.ts`.
 
 ## Controles
 - `←` `→` / `A` `D`: moverse
@@ -31,14 +34,16 @@ landing/                   imágenes e icono de la landing
 jugar/index.html           página del juego (raíz de Vite)
 src/
   main.ts                  configuración de Phaser
-  config.ts                constantes (gravedad, salto, velocidad de la lava...)
+  config.ts                constantes (gravedad, salto, lava, altura de la meta...)
+  story.ts                 textos de la trama
   style.css                estilos para centrar el lienzo
   scenes/
     Boot.ts                arranque mínimo
     Preloader.ts           barra de progreso y texturas procedurales
-    MainMenu.ts            título, instrucciones y leyenda de rocas
-    Game.ts                mundo, físicas, rocas, lava, cámara y HUD
-    GameOver.ts            resultados (altura y tiempo) y reinicio
+    MainMenu.ts            título, instrucciones y leyenda de apoyos
+    Story.ts               bitácora previa a la partida
+    Game.ts                mundo, físicas, apoyos, lava, cámara, HUD y radio
+    GameOver.ts            derrota o final, récords y reinicio
 public/                    assets estáticos del juego (sonidos, música...)
 scripts/build-site.mjs     junta la landing y el juego en dist/
 .github/workflows/deploy.yml   CI/CD: GitHub Pages + itch.io
@@ -69,6 +74,6 @@ Resultado de `npm run build`:
    - Marca la subida como **This file will be played in the browser**.
    - Pon el tamaño del viewport en **480 × 800**.
    - Publica la página.
-6. Cambia el enlace "Ver en itch.io" de `index.html` por el de tu juego.
+6. Si cambias la URL del juego en itch.io, actualiza la variable `ITCH_GAME` y el enlace "Ver en itch.io" de `index.html`.
 
 Mientras no exista la variable `ITCH_USER`, el job de itch.io se salta y solo se despliega GitHub Pages.

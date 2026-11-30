@@ -9,7 +9,17 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #0d0505;
+  background: #05040f;
+}
+
+body {
+  background:
+    radial-gradient(1.5px 1.5px at 20px 30px, #ffffffaa, transparent),
+    radial-gradient(1px 1px at 130px 90px, #ffffff77, transparent),
+    radial-gradient(1.5px 1.5px at 70px 160px, #4ff3d088, transparent),
+    radial-gradient(1px 1px at 180px 190px, #ffffff66, transparent),
+    #05040f;
+  background-size: 220px 220px;
 }
 
 #game-container {
