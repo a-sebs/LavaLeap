@@ -1,0 +1,65 @@
+name: Deploy (GitHub Pages + itch.io)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Sitio completo (landing + juego) para GitHub Pages
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      # Solo el juego, para itch.io
+      - uses: actions/upload-artifact@v4
+        with:
+          name: juego
+          path: dist/jugar
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  itch:
+    needs: build
+    if: vars.ITCH_USER != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: juego
+          path: juego
+      - name: Instalar Butler
+        run: |
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip butler.zip -d butler
+          chmod +x butler/butler
+      - name: Subir a itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: butler/butler push juego "${{ vars.ITCH_USER }}/${{ vars.ITCH_GAME }}:html5"
