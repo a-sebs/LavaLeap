@@ -3,6 +3,8 @@
 Juego de plataformas vertical hecho con **Phaser 3 + TypeScript + Vite**.
 Kira, vulcanóloga, queda atrapada en la Gran Sima del planeta Nyx-7. Tiene que trepar 300 m hasta su nave, **La Colibrí**, antes de que la alcance la lava.
 
+Documento de diseño: [GDD.md](GDD.md).
+
 ## Apoyos
 | Apoyo | Comportamiento |
 |---|---|
