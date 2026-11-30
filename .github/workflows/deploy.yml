@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Nombre distinto en cada intento: evita artefactos duplicados al re-ejecutar
+    outputs:
+      pages-artifact: github-pages-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -28,12 +31,14 @@ jobs:
       # Sitio completo (landing + juego) para GitHub Pages
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: dist
       # Solo el juego, para itch.io
       - uses: actions/upload-artifact@v4
         with:
           name: juego
           path: dist/jugar
+          overwrite: true
 
   deploy:
     needs: build
@@ -44,6 +49,8 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.pages-artifact }}
 
   itch:
     needs: build
